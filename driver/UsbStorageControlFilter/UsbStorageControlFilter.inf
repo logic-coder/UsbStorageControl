@@ -1,0 +1,51 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=USB
+ClassGuid={36fc9e60-c465-11cf-8056-444553540000}
+Provider=%ManufacturerName%
+DriverVer=05/30/2026,0.1.0.0
+CatalogFile=UsbStorageControlFilter.cat
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=Standard,NTamd64.10.0...18362
+
+[Standard.NTamd64.10.0...18362]
+%DeviceName%=UsbStorageControl_Install, USB\Class_08
+
+[UsbStorageControl_Install.NT]
+CopyFiles=UsbStorageControl_CopyFiles
+
+[UsbStorageControl_Install.NT.Services]
+AddService=UsbStorageControl,0x00000002,UsbStorageControl_Service
+
+[UsbStorageControl_Install.NT.Filters]
+AddFilter=UsbStorageControl,,UsbStorageControl_Filter
+
+[UsbStorageControl_Filter]
+FilterPosition=Upper
+
+[UsbStorageControl_Service]
+DisplayName=%ServiceDisplayName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\UsbStorageControlFilter.sys
+
+[DestinationDirs]
+UsbStorageControl_CopyFiles=13
+
+[UsbStorageControl_CopyFiles]
+UsbStorageControlFilter.sys
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+UsbStorageControlFilter.sys=1
+
+[Strings]
+ManufacturerName="UsbStorageControl"
+DeviceName="UsbStorageControl USB storage filter"
+ServiceDisplayName="UsbStorageControl Filter Driver"
+DiskName="UsbStorageControl installation media"
